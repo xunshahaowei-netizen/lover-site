@@ -1,0 +1,126 @@
+<style>
+.big-container {
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.left-image {
+  flex:2;
+  min-width:300px;
+}
+
+.left-image img {
+  width:100%;
+  aspect-ratio:3/2;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.right-content {
+  flex:1;
+  min-width:300px;
+}
+
+/* ▼ シンプル動画 */
+.video-box img {
+  width:100%;
+  border-radius:10px;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* ▼ iframe（開いた後） */
+.video-box iframe {
+  width:100%;
+  height:220px;
+  border:none;
+  margin-top:10px;
+}
+
+/* ▼ X */
+.twitter-box iframe {
+  width:100%;
+  height:300px;
+  border:none;
+  margin-top:10px;
+}
+
+/* ▼ アコーディオン */
+details {
+  border:1px solid #ccc;
+  border-radius:10px;
+  margin:8px 0;
+  padding:10px;
+  background:#fff;
+}
+
+summary {
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.text {
+  font-family:'Sawarabi Mincho', serif;
+  font-size:14px;
+  line-height:1.8;
+  margin-top:10px;
+}
+
+/* スマホ */
+@media (max-width:768px){
+  .big-container {
+    flex-direction:column;
+  }
+
+  .video-box iframe {
+    height:200px;
+  }
+
+  .twitter-box iframe {
+    height:280px;
+  }
+}
+</style>
+
+<div class="big-container">
+
+<div class="left-image">
+<img src="https://lh3.googleusercontent.com/d/1b1GMhbfMcSlSp9dbzebgnMIzrUM-oeFQ">
+</div>
+
+<div class="right-content">
+
+<!-- ① -->
+<details>
+<summary>① Hatsune Miku was born here</summary>
+
+<div class="video-box" onclick="loadVideo(this,'8Y_1OjHGZx8')">
+<img src="https://img.youtube.com/vi/8Y_1OjHGZx8/hqdefault.jpg">
+</div>
+
+<p class="text">Visit in winter to see stunning snow sculptures and Miku-themed trains!</p>
+<p class="text">Come meet “Snow Miku” and experience the magic of Hokkaido!</p>
+
+</details>
+
+<!-- ④（テスト用に1つ） -->
+<details>
+<summary>④ Ghibli</summary>
+
+<div class="twitter-box">
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2020663942926786902"></iframe>
+</div>
+
+<p class="text">Ghibli world experience.</p>
+
+</details>
+
+</div>
+</div>
+
+<script>
+function loadVideo(el,id){
+  el.innerHTML = '<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1"></iframe>';
+}
+</script>
